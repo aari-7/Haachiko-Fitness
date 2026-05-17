@@ -2,388 +2,1041 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>Haachiko Fitness — Your Online Personal Trainer &amp; Nutritionist</title>
-  <meta name="description" content="Haachiko Fitness strives to help you get to your best shape and fall in love with training. 500+ clients transformed worldwide via Zoom.">
+  <meta name="description" content="Haachiko Fitness strives to help you get to your best shape and fall in love with training. 500+ clients transformed worldwide.">
   <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-<!-- NAVBAR -->
+<!-- ===== TOP NAVBAR ===== -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">HAACHIKO FITNESS</a>
+    <a class="nav-logo" onclick="showPage('home')">
+      <img src="https://haachikofitness.com/wp-content/uploads/2025/05/Haachiko-Rebranding-final-logo-03-scaled-e1747668639387.png" alt="Haachiko Fitness" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="logo-text" style="display:none">HAACHIKO FITNESS</span>
+    </a>
+
+    <!-- Desktop nav -->
     <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#programs">Programs</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#team">Team</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
+      <a class="nav-link active" onclick="showPage('home')" data-page="home">Home</a>
+      <a class="nav-link" onclick="showPage('about')" data-page="about">About Us</a>
+      <a class="nav-link" onclick="showPage('programs')" data-page="programs">Programs</a>
+      <a class="nav-link" onclick="showPage('team')" data-page="team">Team</a>
+      <a class="nav-link" onclick="showPage('reviews')" data-page="reviews">Reviews</a>
+      <a class="nav-link" onclick="showPage('global')" data-page="global">Global</a>
+      <a class="nav-link" onclick="showPage('contact')" data-page="contact">Contact</a>
     </div>
-    <a href="#pricing" class="nav-cta">Start Training →</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+
+    <div class="nav-right">
+      <button class="btn-login" id="googleLoginBtn" onclick="openLoginModal()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+      </button>
+      <div class="user-menu" id="userMenu" style="display:none">
+        <img id="userAvatar" src="" alt="" class="user-avatar" onerror="this.style.display='none'">
+        <span id="userName"></span>
+        <span id="userRoleBadge" class="role-badge"></span>
+        <button onclick="handleLogout()" class="btn-logout">Sign Out</button>
+      </div>
+      <button class="nav-cta" onclick="showPage('contact')">Start Training</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a onclick="showPage('home');closeMobileMenu()">Home</a>
+    <a onclick="showPage('about');closeMobileMenu()">About Us</a>
+    <a onclick="showPage('programs');closeMobileMenu()">Programs</a>
+    <a onclick="showPage('team');closeMobileMenu()">Team</a>
+    <a onclick="showPage('reviews');closeMobileMenu()">Reviews</a>
+    <a onclick="showPage('global');closeMobileMenu()">Global Presence</a>
+    <a onclick="showPage('contact');closeMobileMenu()">Contact</a>
+    <a onclick="showPage('schedule');closeMobileMenu()">Book a Session</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-badge">⚡ <span>500+ Bodies Transformed. Yours Is Next.</span></div>
-    <h1>106 kg → 90 kg.<br>That's <span class="highlight">16 kg Gone.</span><br>In Months. Not Years.</h1>
-    <p>Real clients. Real transformations. Custom workout &amp; diet plans delivered 1-on-1 via Zoom — from anywhere on the planet. No gym. No excuses. Just the body you've always wanted.</p>
-    <div class="hero-buttons">
-      <a href="#pricing" class="btn-primary">See What It Costs →</a>
-      <a href="#reviews" class="btn-outline">See The Proof</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><h3><span data-count="500" data-suffix="+">0</span></h3><p>Lives Transformed</p></div>
-      <div class="hero-stat"><h3><span data-count="17" data-suffix="kg">0</span></h3><p>Lost in 3 Months</p></div>
-      <div class="hero-stat"><h3><span data-count="10" data-suffix="">0</span></h3><p>Expert Trainers</p></div>
-      <div class="hero-stat"><h3><span data-count="5" data-suffix="★">0</span></h3><p>Google Rating</p></div>
-    </div>
-  </div>
-</section>
+<!-- ===== PAGES CONTAINER ===== -->
+<main class="pages-container">
 
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="section-header fade-in">
-    <span class="section-tag">Who We Are</span>
-    <h2>More Than Trainers. We're Your Partners.</h2>
-    <p>Our biggest strength has been making our clients understand fitness and fall in love with the process.</p>
-  </div>
-  <div class="about-grid fade-in">
-    <div class="about-image">
-      <img src="https://haachikofitness.com/wp-content/uploads/2023/08/HF-TRAINERS.png" alt="Haachiko Fitness Team">
+<!-- ============================================================ -->
+<!--  PAGE: HOME                                                   -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://haachikofitness.com/wp-content/uploads/2022/10/co_founder_img.jpg" alt="" class="hero-bg-img" onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
     </div>
-    <div class="about-text">
-      <h2>Online &amp; Offline Training That <span style="color:var(--accent)">Actually Works</span></h2>
-      <p>We offer our services Online and to select clients Offline / in person (In Mumbai only). Our online programs feature personalised workout plans with the option of individualised nutrition plans that we design for you.</p>
-      <p>If you wish to make a lifestyle change, you can train with us online from anywhere in the world with minimal or no equipment at all.</p>
-      <div class="about-features">
-        <div class="about-feature"><span class="icon">📹</span><span>Live 1-on-1 Training via Zoom</span></div>
-        <div class="about-feature"><span class="icon">🥗</span><span>Custom Diet &amp; Nutrition Plans</span></div>
-        <div class="about-feature"><span class="icon">📱</span><span>24/7 WhatsApp Support Group</span></div>
-        <div class="about-feature"><span class="icon">🌍</span><span>Train From Anywhere in the World</span></div>
-        <div class="about-feature"><span class="icon">📋</span><span>Personalised Workout Programming</span></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-circle-check"></i> 500+ Bodies Transformed Worldwide
+      </div>
+
+      <div class="transform-carousel" id="transformCarousel">
+
+        <div class="t-slide active" data-client="Dr. Bhojani Asif" data-photo="https://haachikofitness.com/wp-content/uploads/2022/11/asif_client-150x150.jpg">
+          <div class="t-timeline">
+            <span class="t-day">Day 0</span>
+            <div class="t-bar"><div class="t-fill"></div></div>
+            <span class="t-day accent">Day 120</span>
+          </div>
+          <h1>106 kg <span class="arrow-word">to</span> 90 kg.<br><span class="accent-text">16 kg Gone.</span><br>In Months. Not Years.</h1>
+          <div class="t-client-row">
+            <img src="https://haachikofitness.com/wp-content/uploads/2022/11/asif_client-150x150.jpg" alt="Dr. Bhojani Asif" class="t-avatar">
+            <span>Dr. Bhojani Asif</span>
+          </div>
+        </div>
+
+        <div class="t-slide" data-client="Mukta Dhond" data-photo="https://haachikofitness.com/wp-content/uploads/2022/11/mukta_client-150x150.jpg">
+          <div class="t-timeline">
+            <span class="t-day">Day 0</span>
+            <div class="t-bar"><div class="t-fill"></div></div>
+            <span class="t-day accent">Day 90</span>
+          </div>
+          <h1>Lost <span class="accent-text">17 kg</span> in<br>3 Months. With Diet<br>&amp; Training. No Shortcuts.</h1>
+          <div class="t-client-row">
+            <img src="https://haachikofitness.com/wp-content/uploads/2022/11/mukta_client-150x150.jpg" alt="Mukta Dhond" class="t-avatar">
+            <span>Mukta Dhond</span>
+          </div>
+        </div>
+
+        <div class="t-slide" data-client="Sahil Contractor" data-photo="https://haachikofitness.com/wp-content/uploads/2022/11/sahil_client-150x150.jpg">
+          <div class="t-timeline">
+            <span class="t-day">Day 0</span>
+            <div class="t-bar"><div class="t-fill"></div></div>
+            <span class="t-day accent">Day 35</span>
+          </div>
+          <h1>9 Kilos Gone.<br><span class="accent-text">Just Over 1 Month.</span><br>Better Than Any Gym.</h1>
+          <div class="t-client-row">
+            <img src="https://haachikofitness.com/wp-content/uploads/2022/11/sahil_client-150x150.jpg" alt="Sahil Contractor" class="t-avatar">
+            <span>Sahil Contractor</span>
+          </div>
+        </div>
+
+        <div class="t-slide" data-client="Mihir Shorff" data-photo="https://haachikofitness.com/wp-content/uploads/2022/11/mihir_client-150x150.jpg">
+          <div class="t-timeline">
+            <span class="t-day">Day 0</span>
+            <div class="t-bar"><div class="t-fill"></div></div>
+            <span class="t-day accent">Day 120</span>
+          </div>
+          <h1>12 kg Lost.<br><span class="accent-text">4 Months.</span><br>Confident at Every Function.</h1>
+          <div class="t-client-row">
+            <img src="https://haachikofitness.com/wp-content/uploads/2022/11/mihir_client-150x150.jpg" alt="Mihir Shorff" class="t-avatar">
+            <span>Mihir Shorff</span>
+          </div>
+        </div>
+
+        <div class="t-slide" data-client="Mandar Kocharekar" data-photo="https://haachikofitness.com/wp-content/uploads/2022/12/mandar_client-150x150.jpg">
+          <div class="t-timeline">
+            <span class="t-day">Day 0</span>
+            <div class="t-bar"><div class="t-fill"></div></div>
+            <span class="t-day accent">Day 30</span>
+          </div>
+          <h1>6 kg Down.<br><span class="accent-text">First Month Alone.</span><br>Full of Energy Every Day.</h1>
+          <div class="t-client-row">
+            <img src="https://haachikofitness.com/wp-content/uploads/2022/12/mandar_client-150x150.jpg" alt="Mandar Kocharekar" class="t-avatar">
+            <span>Mandar Kocharekar</span>
+          </div>
+        </div>
+
+      </div><!-- /transform-carousel -->
+
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+        <span class="dot" onclick="goToSlide(4)"></span>
+      </div>
+
+      <p class="hero-sub">Real clients. Real transformations. Custom workout &amp; diet plans delivered 1-on-1 — from anywhere on the planet.</p>
+
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="showPage('contact')">Start Your Transformation</button>
+        <button class="btn-outline" onclick="showPage('reviews')">See The Proof</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3><span data-count="500" data-suffix="+">0</span></h3><p>Lives Transformed</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="hero-stat">
+          <h3><span data-count="21" data-suffix="">0</span></h3><p>Expert Trainers</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="hero-stat">
+          <h3><span data-count="15" data-suffix="+">0</span></h3><p>Programs Offered</p>
+        </div>
+        <div class="stat-div"></div>
+        <div class="hero-stat">
+          <h3><span data-count="20" data-suffix="+">0</span></h3><p>Countries Reached</p>
+        </div>
+      </div>
+    </div><!-- /hero-content -->
+  </section>
+
+  <!-- HOME QUICK SECTIONS -->
+  <section class="home-quick">
+    <div class="hq-grid">
+      <div class="hq-card" onclick="showPage('programs')">
+        <div class="hq-icon"><i class="fa-solid fa-dumbbell"></i></div>
+        <h3>15+ Programs</h3>
+        <p>From weight loss to competition prep — we have a program for every goal.</p>
+        <span class="hq-link">Explore Programs <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="hq-card" onclick="showPage('team')">
+        <div class="hq-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>21 Specialists</h3>
+        <p>Trainers, nutritionists, physiotherapists, and psychologists — all under one roof.</p>
+        <span class="hq-link">Meet The Team <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="hq-card" onclick="showPage('about')">
+        <div class="hq-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Our Mission</h3>
+        <p>We don't just train you — we make you fall in love with the process of fitness.</p>
+        <span class="hq-link">Our Story <i class="fa-solid fa-arrow-right"></i></span>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOUNDERS -->
-<section class="founders" id="team">
-  <div class="section-header fade-in">
-    <span class="section-tag">Meet The Founders</span>
-    <h2>The Minds Behind Haachiko Fitness</h2>
+</div><!-- /page-home -->
+
+
+<!-- ============================================================ -->
+<!--  PAGE: ABOUT US                                               -->
+<!-- ============================================================ -->
+<div class="page" id="page-about">
+  <div class="page-inner">
+
+    <div class="section-header">
+      <span class="section-tag">About Us</span>
+      <h2>Your Dream Physique Is Our Mission</h2>
+      <p>Haachiko Fitness strives to help you get to your best shape and fall in love with training.</p>
+    </div>
+
+    <!-- Our Story -->
+    <div class="story-grid">
+      <div class="story-img">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/10/co_founder_img.jpg" alt="Haachiko Fitness Founders" onerror="this.parentNode.style.background='var(--bg-card)'">
+        <div class="story-badge">
+          <span class="badge-n">500+</span>
+          <span class="badge-t">Clients Worldwide</span>
+        </div>
+      </div>
+      <div class="story-text">
+        <span class="section-tag">Our Story</span>
+        <h2>Online &amp; Offline Training That <span class="accent-text">Actually Works</span></h2>
+        <p>Haachiko Fitness was built by two people who were there — who felt exactly what you feel right now. We didn't start as fitness gurus. We started as regular people who understood how an unhealthy lifestyle could creep up on you and take over.</p>
+        <p>We offer our services Online and to select clients Offline / in person (in Mumbai only). Our online programs feature personalised workout plans with the option of individualised nutrition plans that we design for you.</p>
+        <p>If you wish to make a lifestyle change, you can train with us online from anywhere in the world with minimal or no equipment at all.</p>
+        <div class="story-values">
+          <div class="sv-item"><i class="fa-solid fa-video"></i><span>Live 1-on-1 Training via Zoom</span></div>
+          <div class="sv-item"><i class="fa-solid fa-utensils"></i><span>Custom Diet &amp; Nutrition Plans</span></div>
+          <div class="sv-item"><i class="fa-brands fa-whatsapp"></i><span>24/7 WhatsApp Support Group</span></div>
+          <div class="sv-item"><i class="fa-solid fa-globe"></i><span>Train From Anywhere in the World</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Name Origin -->
+    <div class="brand-origin">
+      <div class="brand-origin-inner">
+        <div class="bo-icon"><i class="fa-solid fa-paw"></i></div>
+        <div class="bo-text">
+          <h3>What Does "Haachiko" Mean?</h3>
+          <p>The name comes from the Japanese word "Haachi" — meaning eight, symbolising confidence, good fortune, and comfort — and "Ko," which conveys respect. Like the legendary loyal dog of Tokyo, we believe in unwavering commitment to your goals.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Founders -->
+    <div class="section-header" style="margin-top:80px">
+      <span class="section-tag">Meet The Founders</span>
+      <h2>The Minds Behind Haachiko Fitness</h2>
+      <p>Two people who turned their own struggles into a mission to transform yours.</p>
+    </div>
+
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-img">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/03/11IMG_1992_compressed-1024x1024.jpg" alt="Manish Parab" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5640-copy-scaled.jpg'">
+        </div>
+        <div class="founder-info">
+          <h3>Manish Parab</h3>
+          <div class="founder-role">Co-Founder &amp; Transformation Specialist</div>
+          <p>From 20+ years behind the camera in media to transforming hundreds of lives — Manish turned his own health crisis into a mission. Now 40, he feels stronger than ever. His philosophy: "Be the change you want to see."</p>
+          <blockquote>"I've been there. I know exactly what it feels like when your body starts giving you warning signs. That's why I do what I do — so you don't have to go through it alone."</blockquote>
+        </div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-img">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/03/11IMG_2005-1024x1024.jpg" alt="Adib Shaikh" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5675-scaled.jpg'">
+        </div>
+        <div class="founder-info">
+          <h3>Adib Shaikh</h3>
+          <div class="founder-role">Co-Founder &amp; Fitness Expert</div>
+          <p>After overcoming multiple injuries and body problems, Adib dedicated his life to helping others achieve transformations they once thought were impossible. He has a deep, cellular-level understanding of the human body.</p>
+          <blockquote>"I'm not a magician. But when I say I can change your physique, I can. I've seen too many transformations to believe otherwise."</blockquote>
+        </div>
+      </div>
+    </div>
+
   </div>
-  <div class="founders-grid fade-in">
-    <div class="founder-card">
-      <img src="https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5640-copy-scaled.jpg" alt="Manish Parab" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/08/HF-TRAINERS.png'">
-      <div class="founder-info">
+</div><!-- /page-about -->
+
+
+<!-- ============================================================ -->
+<!--  PAGE: PROGRAMS                                               -->
+<!-- ============================================================ -->
+<div class="page" id="page-programs">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Our Programs</span>
+      <h2>15+ Specialised Training Programs</h2>
+      <p>Whatever your goal, we have a personalised program for you. Tap any card to learn more.</p>
+    </div>
+
+    <div class="programs-grid">
+
+      <div class="program-card" onclick="openProgram('weight-training')">
+        <div class="pc-icon"><i class="fa-solid fa-dumbbell"></i></div>
+        <h3>Weight Training</h3>
+        <p>Build strength &amp; muscle</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('weight-lifting')">
+        <div class="pc-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+        <h3>Weight Lifting</h3>
+        <p>Olympic-style training</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('weight-loss')">
+        <div class="pc-icon"><i class="fa-solid fa-fire"></i></div>
+        <h3>Weight Loss</h3>
+        <p>Sustainable fat loss</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('weight-gain')">
+        <div class="pc-icon"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
+        <h3>Weight Gain</h3>
+        <p>Lean mass building</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('muscle-toning')">
+        <div class="pc-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Muscle Toning</h3>
+        <p>Definition &amp; sculpting</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('functional')">
+        <div class="pc-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Functional Training</h3>
+        <p>Real-world fitness</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('core')">
+        <div class="pc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Core Strengthening</h3>
+        <p>Build a strong foundation</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('form')">
+        <div class="pc-icon"><i class="fa-solid fa-check-double"></i></div>
+        <h3>Form Correction</h3>
+        <p>Perfect your technique</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('cardio')">
+        <div class="pc-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Cardio Fitness</h3>
+        <p>Heart health &amp; endurance</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('yoga')">
+        <div class="pc-icon"><i class="fa-solid fa-spa"></i></div>
+        <h3>Yoga</h3>
+        <p>Flexibility &amp; peace</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('zumba')">
+        <div class="pc-icon"><i class="fa-solid fa-music"></i></div>
+        <h3>Zumba</h3>
+        <p>Dance your way fit</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('revision')">
+        <div class="pc-icon"><i class="fa-solid fa-rotate"></i></div>
+        <h3>Revision Training</h3>
+        <p>Break through plateaus</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('competition')">
+        <div class="pc-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h3>Competition Training</h3>
+        <p>Stage-ready prep</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('physio')">
+        <div class="pc-icon"><i class="fa-solid fa-hand-holding-medical"></i></div>
+        <h3>Physiotherapy</h3>
+        <p>Recovery &amp; rehab</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+      <div class="program-card" onclick="openProgram('mindset')">
+        <div class="pc-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>Clear The Mind</h3>
+        <p>Mental wellness</p>
+        <span class="pc-tap">Tap for details <i class="fa-solid fa-chevron-right"></i></span>
+      </div>
+
+    </div><!-- /programs-grid -->
+
+    <!-- Pricing CTA -->
+    <div class="programs-cta">
+      <h3>Ready to pick your program?</h3>
+      <p>Plans start from Rs. 4,999/month. All sessions are live and personalised.</p>
+      <div class="pricing-mini-grid">
+        <div class="pm-card">
+          <div class="pm-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h4>Starter</h4>
+          <div class="pm-price">&#8377;4,999<span>/mo</span></div>
+          <p>3 sessions/week</p>
+          <button class="btn-primary btn-sm" onclick="showPage('contact')">Get Started</button>
+        </div>
+        <div class="pm-card featured">
+          <div class="pm-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h4>Transformation</h4>
+          <div class="pm-price">&#8377;7,999<span>/mo</span></div>
+          <p>5 sessions/week + full diet plan</p>
+          <button class="btn-primary btn-sm" onclick="showPage('contact')">Most Popular</button>
+        </div>
+        <div class="pm-card">
+          <div class="pm-icon"><i class="fa-solid fa-crown"></i></div>
+          <h4>Elite</h4>
+          <div class="pm-price">&#8377;12,999<span>/mo</span></div>
+          <p>Daily sessions + competition prep</p>
+          <button class="btn-primary btn-sm" onclick="showPage('contact')">Go Elite</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-programs -->
+
+
+<!-- ============================================================ -->
+<!--  PAGE: TEAM                                                   -->
+<!-- ============================================================ -->
+<div class="page" id="page-team">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Our Expert Team</span>
+      <h2>21 Specialists. Every Goal Covered.</h2>
+      <p>From transformation specialists and nutritionists to physiotherapists and psychologists.</p>
+    </div>
+
+    <div class="team-founders-row">
+      <div class="tf-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/03/11IMG_1992_compressed-1024x1024.jpg" alt="Manish Parab" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5640-copy-scaled.jpg'">
         <h3>Manish Parab</h3>
-        <div class="role">Co-Founder &amp; Transformation Specialist</div>
-        <p>From being behind the camera for 20+ years to transforming lives — Manish turned his own health journey into a mission. "I'm 40 but I surely don't feel like it. Be the change you want to see."</p>
+        <p>Co-Founder &amp; Transformation Specialist</p>
       </div>
-    </div>
-    <div class="founder-card">
-      <img src="https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5675-scaled.jpg" alt="Adib Shaikh" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/08/HF-TRAINERS.png'">
-      <div class="founder-info">
+      <div class="tf-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/03/11IMG_2005-1024x1024.jpg" alt="Adib Shaikh" onerror="this.src='https://haachikofitness.com/wp-content/uploads/2023/03/IMG_5675-scaled.jpg'">
         <h3>Adib Shaikh</h3>
-        <div class="role">Co-Founder &amp; Fitness Expert</div>
-        <p>The muscle and the brain behind HF. "I'm not a magician but when I say I can change your physique, I can." After overcoming multiple injuries, Adib dedicated his life to helping others.</p>
+        <p>Co-Founder &amp; Fitness Expert</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- PROGRAMS -->
-<section class="programs" id="programs">
-  <div class="section-header fade-in">
-    <span class="section-tag">Our Programs</span>
-    <h2>15+ Specialised Training Programs</h2>
-    <p>Whatever your goal, we have a personalised program to get you there.</p>
-  </div>
-  <div class="programs-grid fade-in">
-    <div class="program-card"><div class="icon">🏋️</div><h3>Weight Training</h3><p>Build strength &amp; muscle</p></div>
-    <div class="program-card"><div class="icon">💪</div><h3>Weight Lifting</h3><p>Olympic-style training</p></div>
-    <div class="program-card"><div class="icon">🔥</div><h3>Weight Loss</h3><p>Sustainable fat loss</p></div>
-    <div class="program-card"><div class="icon">📈</div><h3>Weight Gain</h3><p>Lean mass building</p></div>
-    <div class="program-card"><div class="icon">🎯</div><h3>Muscle Toning</h3><p>Definition &amp; sculpting</p></div>
-    <div class="program-card"><div class="icon">⚡</div><h3>Functional Training</h3><p>Real-world fitness</p></div>
-    <div class="program-card"><div class="icon">🧱</div><h3>Core Strengthening</h3><p>Build a strong foundation</p></div>
-    <div class="program-card"><div class="icon">✅</div><h3>Form Correction</h3><p>Perfect your technique</p></div>
-    <div class="program-card"><div class="icon">❤️</div><h3>Cardio Fitness</h3><p>Heart health &amp; endurance</p></div>
-    <div class="program-card"><div class="icon">🧘</div><h3>Yoga</h3><p>Flexibility &amp; peace</p></div>
-    <div class="program-card"><div class="icon">💃</div><h3>Zumba</h3><p>Dance your way fit</p></div>
-    <div class="program-card"><div class="icon">🔄</div><h3>Revision Training</h3><p>Refresh your routine</p></div>
-    <div class="program-card"><div class="icon">🏆</div><h3>Competition Training</h3><p>Stage-ready prep</p></div>
-    <div class="program-card"><div class="icon">🩺</div><h3>Physiotherapy</h3><p>Recovery &amp; rehab</p></div>
-    <div class="program-card"><div class="icon">🧠</div><h3>Clear The Mind</h3><p>Mental wellness</p></div>
-  </div>
-</section>
+    <h3 class="team-subheading">Our Trainers &amp; Specialists</h3>
 
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <div class="section-header fade-in">
-    <span class="section-tag">Pricing &amp; Plans</span>
-    <h2>Invest In Your Transformation</h2>
-    <p>All sessions conducted live via Zoom. Train from home, the gym, or anywhere in the world.</p>
-  </div>
-  <div class="pricing-grid fade-in">
-    <div class="price-card">
-      <h3>Starter</h3>
-      <p style="color:var(--text-muted);font-size:0.85rem">Perfect for beginners</p>
-      <div class="price">₹4,999<span>/month</span></div>
-      <ul>
-        <li>3 Zoom sessions per week</li>
-        <li>Custom workout plan</li>
-        <li>Basic nutrition guidance</li>
-        <li>WhatsApp support</li>
-        <li>Progress tracking</li>
-      </ul>
-      <button class="btn-price outline" onclick="document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">Get Started</button>
-      <div class="zoom-badge">📹 Live via Zoom</div>
-    </div>
-    <div class="price-card featured">
-      <h3>Transformation</h3>
-      <p style="color:var(--text-muted);font-size:0.85rem">Our most popular plan</p>
-      <div class="price">₹7,999<span>/month</span></div>
-      <ul>
-        <li>5 Zoom sessions per week</li>
-        <li>Personalised workout programming</li>
-        <li>Full custom diet plan</li>
-        <li>24/7 WhatsApp group access</li>
-        <li>Weekly progress reviews</li>
-        <li>Form correction &amp; technique</li>
-        <li>Flexible scheduling</li>
-      </ul>
-      <button class="btn-price fill" onclick="document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">Start Transformation →</button>
-      <div class="zoom-badge">📹 Live via Zoom</div>
-    </div>
-    <div class="price-card">
-      <h3>Elite</h3>
-      <p style="color:var(--text-muted);font-size:0.85rem">For serious athletes</p>
-      <div class="price">₹12,999<span>/month</span></div>
-      <ul>
-        <li>Daily 1-on-1 Zoom sessions</li>
-        <li>Advanced periodised programming</li>
-        <li>Detailed macro nutrition plan</li>
-        <li>Competition prep available</li>
-        <li>Priority WhatsApp support</li>
-        <li>Monthly body composition review</li>
-        <li>Reschedule anytime</li>
-      </ul>
-      <button class="btn-price outline" onclick="document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">Go Elite</button>
-      <div class="zoom-badge">📹 Live via Zoom</div>
+    <div class="trainers-grid">
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/2S4A8992-1-Copy-scaled.jpeg" alt="Sanchit Bhargava" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Sanchit Bhargava</h4><p>Transformation Specialist &amp; Fitness Expert</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/03/Vimal-Kar.jpg" alt="Vimal Kar" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Vimal Kar</h4><p>Certified Gymnast &amp; Fitness Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/Picsart_22-12-24_14-01-49-366-Copy.jpg" alt="Dev Pandey" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Dev Pandey</h4><p>Personal Trainer in Special Population</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/Picsart_22-12-21_12-51-56-392-Copy.jpg" alt="Mayank Sharma" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Mayank Sharma</h4><p>Olympian Trainer &amp; Nutritionist Expert</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/Picsart_22-12-24_14-03-05-414-Copy.jpg" alt="Jasleen Kaur" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Jasleen Kaur</h4><p>Fitness Trainer / Nutritionist</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/IMG-20221222-WA0050-Copy.jpg" alt="Bhavika Rathod" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Bhavika Rathod</h4><p>Power Yoga &amp; Aerobics Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2022/12/Picsart_22-12-24_14-59-50-177-Copy.jpg" alt="Prasiddh Rathod" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Prasiddh Rathod</h4><p>Special Trainer in Female Population</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/02/Shamilis-Pic.jpg" alt="Shamili Nair" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Shamili Nair</h4><p>Zumba Instructor</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/02/Dr.Preeti-Talesara-1.jpeg" alt="Dr. Preeti Talesara" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Dr. Preeti Talesara</h4><p>Physiotherapist</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-02-15-at-9.34.22-PM.jpeg" alt="Dr. Digisha Zankat" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Dr. Digisha Zankat</h4><p>Psychologist</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/02/Paul.jpg" alt="Saroj Paul" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Saroj Paul</h4><p>Kung-fu (Wushu) Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/04/Jay-Mamtora.jpeg" alt="Jay Mamtora" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Jay Mamtora</h4><p>Trainer in Special Population</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/07/Rupesh-Nehra.jpg" alt="Rupesh Nehra" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Rupesh Nehra</h4><p>Transformation Specialist</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/11/Chiranjeevi-Chaitanya.jpg" alt="Chiranjeevi Chaitanya" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Chiranjeevi Chaitanya</h4><p>Expert Nutritionist / Dietician</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/08/ss.jpg" alt="Sameer Sayyed" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Sameer Sayyed</h4><p>Advance Physique Transformation</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2023/07/Mukesh-Rao.jpg" alt="Mukesh Rao" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Mukesh Rao</h4><p>Advance Physique Transformation</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2024/03/IMG_20210912_191830_330-1.webp" alt="Dr. Pranjal Pandey" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Dr. Pranjal Pandey</h4><p>Clinical and Sports Nutrition</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2024/02/Athar-Qazi-5000.jpg" alt="Athar Qazi" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Athar Qazi</h4><p>Fitness Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2025/05/Shravani.jpeg" alt="Shravani Warekar" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Shravani Warekar</h4><p>Personal Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2025/05/Rukhsar.jpeg" alt="Rukhsar Sayyed" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Rukhsar Sayyed</h4><p>Personal Trainer</p></div>
+      <div class="trainer-card"><div class="tr-img"><img src="https://haachikofitness.com/wp-content/uploads/2025/05/Mamta.jpeg" alt="Mamta Mehta" onerror="this.parentNode.innerHTML='<div class=tr-fb><i class=fa-solid\ fa-user></i></div>'"></div><h4>Mamta Mehta</h4><p>Yoga Instructor and Therapist</p></div>
     </div>
   </div>
-</section>
+</div><!-- /page-team -->
 
-<!-- SCHEDULE -->
-<section class="schedule" id="schedule">
-  <div class="section-header fade-in">
-    <span class="section-tag">Book &amp; Reschedule</span>
-    <h2>Schedule Your Zoom Session</h2>
-    <p>Pick a date and time. Need to change? Reschedule anytime — no penalties.</p>
-  </div>
-  <div class="schedule-container fade-in">
-    <div class="calendar-header">
-      <h3 id="calMonth"></h3>
-      <div class="calendar-nav">
-        <button id="calPrev">‹</button>
-        <button id="calNext">›</button>
+
+<!-- ============================================================ -->
+<!--  PAGE: SCHEDULE (hidden nav, accessible via CTA)             -->
+<!-- ============================================================ -->
+<div class="page" id="page-schedule">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Book &amp; Reschedule</span>
+      <h2>Schedule Your Session</h2>
+      <p>Pick a date and time. Reschedule anytime — no penalties.</p>
+    </div>
+
+    <!-- Auth wall -->
+    <div class="schedule-auth" id="scheduleAuthNotice">
+      <div class="sa-icon"><i class="fa-solid fa-lock"></i></div>
+      <h3>Sign In to Manage Your Sessions</h3>
+      <p>Sign in as a client or trainer to access the booking calendar.</p>
+      <button class="btn-primary" onclick="openLoginModal()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Continue
+      </button>
+    </div>
+
+    <!-- Schedule panel (shown after login) -->
+    <div class="schedule-panel" id="schedulePanel" style="display:none">
+
+      <!-- Supervisor: full view toggle -->
+      <div id="supervisorBanner" style="display:none" class="supervisor-banner">
+        <i class="fa-solid fa-eye"></i> Supervisor View — All Trainers Visible
       </div>
-    </div>
-    <div class="calendar-grid">
-      <div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div>
-      <div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div><div class="cal-day-name">Sat</div>
-    </div>
-    <div class="calendar-grid" id="calDays"></div>
-    <h4 style="margin-top:32px;margin-bottom:12px">Available Time Slots</h4>
-    <div class="time-slots" id="timeSlots"></div>
-    <div class="schedule-actions" id="scheduleActions" style="display:none">
-      <button class="btn-primary" id="bookSession">Book This Session 📹</button>
-      <button class="btn-outline" id="reschedule">Reschedule Last Booking</button>
-    </div>
-  </div>
-</section>
 
-<!-- REVIEWS -->
-<section class="reviews" id="reviews">
-  <div class="section-header fade-in">
-    <span class="section-tag">Client Testimonials</span>
-    <h2>Real People. Real Transformations.</h2>
-    <p>Don't take our word for it — hear from our trusted clients.</p>
+      <div class="sched-top">
+        <div class="trainer-sel">
+          <label>Trainer:</label>
+          <select id="trainerSelect">
+            <option value="adib">Adib Shaikh</option>
+            <option value="manish">Manish Parab</option>
+            <option value="sanchit">Sanchit Bhargava</option>
+            <option value="vimal">Vimal Kar</option>
+            <option value="dev">Dev Pandey</option>
+            <option value="mayank">Mayank Sharma</option>
+            <option value="jasleen">Jasleen Kaur</option>
+            <option value="bhavika">Bhavika Rathod</option>
+            <option value="rupesh">Rupesh Nehra</option>
+            <option value="sameer">Sameer Sayyed</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-sm" onclick="openVideoRoom()">
+          <i class="fa-solid fa-video"></i> Join Live Session
+        </button>
+      </div>
+
+      <div class="cal-header">
+        <h3 id="calMonth"></h3>
+        <div class="cal-nav">
+          <button id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="calNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="cal-daynames">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="cal-grid" id="calDays"></div>
+
+      <h4 class="slots-label">Available Time Slots</h4>
+      <div class="time-slots" id="timeSlots"></div>
+
+      <div class="sched-actions" id="scheduleActions" style="display:none">
+        <button class="btn-primary" id="bookSession"><i class="fa-solid fa-calendar-check"></i> Book Session</button>
+        <button class="btn-outline" id="reschedule"><i class="fa-solid fa-calendar-xmark"></i> Cancel Last</button>
+      </div>
+
+      <div id="mySessions">
+        <h4 class="slots-label">Upcoming Sessions</h4>
+        <div id="sessionsList"></div>
+      </div>
+
+      <!-- Supervisor: all sessions table -->
+      <div id="allSessionsView" style="display:none">
+        <h4 class="slots-label">All Booked Sessions (Supervisor View)</h4>
+        <div class="all-sessions-table-wrap">
+          <table class="all-sessions-table">
+            <thead><tr><th>Client</th><th>Trainer</th><th>Date</th><th>Time</th><th>Status</th><th>Join</th></tr></thead>
+            <tbody id="allSessionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /schedule-panel -->
   </div>
-  <div class="reviews-track fade-in">
-    <div class="reviews-slider">
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+</div><!-- /page-schedule -->
+
+
+<!-- ============================================================ -->
+<!--  PAGE: REVIEWS                                                -->
+<!-- ============================================================ -->
+<div class="page" id="page-reviews">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Client Testimonials</span>
+      <h2>Real People. Real Transformations.</h2>
+      <p>Don't take our word for it — hear from our clients across the world.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"Haachiko Fitness is not yet another name in the fitness space. They provide personalized training and nutrition plans customized to every individual. Adib has a deep cellular level understanding of the human body. I'm so glad I found HF!"</p>
-        <div class="reviewer"><div class="reviewer-avatar">A</div><div><div class="reviewer-name">Awinash Ragothaman</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2023/01/Awinash_client-150x150.jpeg" alt="Awinash Ragothaman" onerror="this.style.display='none'">
+          <div><strong>Awinash Ragothaman</strong></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"The diet plan and workout are really easy to follow. I lost 6kgs in my first month and already started to feel full of energy. Without their proper guidance it wouldn't have been possible."</p>
-        <div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">Mandar Kocharekar</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/12/mandar_client-150x150.jpg" alt="Mandar Kocharekar" onerror="this.style.display='none'">
+          <div><strong>Mandar Kocharekar</strong><span>Hospitality Professional, London</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"Manish and Adib, they are our magicians now. Even in online sessions Adib can figure out a minute posture difference and corrects with absolute grace. He tailors workouts according to our capacity."</p>
-        <div class="reviewer"><div class="reviewer-avatar">N</div><div><div class="reviewer-name">Nilanjana Bera</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/nilanjana_client-150x150.jpeg" alt="Nilanjana Bera" onerror="this.style.display='none'">
+          <div><strong>Nilanjana Bera</strong><span>Head of Inclusion, Dubai</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p>"I managed to lose 17kgs in 3 months. Highly motivated and following all of their daily advice on the WhatsApp group. The workouts are fun, of the tired variety 😊"</p>
-        <div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">Mukta Dhond</div></div></div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"I managed to lose 17kgs in 3 months. Highly motivated and following all of their daily advice on the WhatsApp group. The workouts are fun and challenging."</p>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/mukta_client-150x150.jpg" alt="Mukta Dhond" onerror="this.style.display='none'">
+          <div><strong>Mukta Dhond</strong><span>Producer, Writer &amp; Creative Director</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"I started training during the lockdown. At first, I was skeptical on the lack of gym equipment but the results I've got are better than any gym! I've lost 9 kilos in just over 1 month!"</p>
-        <div class="reviewer"><div class="reviewer-avatar">S</div><div><div class="reviewer-name">Sahil Contractor</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/sahil_client-150x150.jpg" alt="Sahil Contractor" onerror="this.style.display='none'">
+          <div><strong>Sahil Contractor</strong><span>Director, IIFL Wealth</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"I came down from 106 to 90kg — a loss of 16kg! What was amazing is that my patients started applauding. I strongly recommend Haachiko Fitness for their strategic customised planning."</p>
-        <div class="reviewer"><div class="reviewer-avatar">D</div><div><div class="reviewer-name">Dr. Bhojani Asif</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/asif_client-150x150.jpg" alt="Dr. Bhojani Asif" onerror="this.style.display='none'">
+          <div><strong>Dr. Bhojani Asif</strong><span>M.D., Internal Medicine</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"Within 4 months of following the workout regime, I lost almost 12kgs which was incredible! Since then I have been in good shape and confident of myself at any social function."</p>
-        <div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">Mihir Shorff</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/mihir_client-150x150.jpg" alt="Mihir Shorff" onerror="this.style.display='none'">
+          <div><strong>Mihir Shorff</strong><span>CA Student</span></div>
+        </div>
       </div>
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         <p>"My body was quite toned by the time I was getting married! Even during lockdown, they made sure to train us online with innovative machine-less workouts. All you need is a yoga mat!"</p>
-        <div class="reviewer"><div class="reviewer-avatar">T</div><div><div class="reviewer-name">Tanvi Tipnis Jhawar</div></div></div>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/tanvi_client-150x150.jpg" alt="Tanvi Tipnis Jhawar" onerror="this.style.display='none'">
+          <div><strong>Tanvi Tipnis Jhawar</strong><span>Media Professional</span></div>
+        </div>
+      </div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Changes to lifestyle have been tremendous. I've become an upgraded version of myself. I actually love my workouts now — something I never thought I'd say."</p>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/aafreen_client-150x150.jpg" alt="Aafreen Mallick" onerror="this.style.display='none'">
+          <div><strong>Aafreen Mallick</strong><span>Psychologist, Dubai</span></div>
+        </div>
+      </div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"You have your friend coming over and training you so it's fun and hardcore at the same time. Adib genuinely cares about your progress — it shows in every session."</p>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/charlotte_client-150x150.jpg" alt="Charlotte Soans" onerror="this.style.display='none'">
+          <div><strong>Charlotte Soans</strong><span>Makeup &amp; Hair Stylist</span></div>
+        </div>
+      </div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Very realistic goals and weekly workouts push me to the edge with no excuses. They display faith that you can do anything. My lifestyle has completely changed for the better."</p>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/vrushali_client-150x150.jpg" alt="Vrushali Telang" onerror="this.style.display='none'">
+          <div><strong>Vrushali Telang</strong><span>Writer</span></div>
+        </div>
+      </div>
+
+      <div class="rv-card">
+        <div class="rv-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"Almost 8 weeks of online training without dumbbells — they taught me there's always room for flexibility. Managed to lose 3kgs in 3 weeks while maintaining posture and form."</p>
+        <div class="rv-client">
+          <img src="https://haachikofitness.com/wp-content/uploads/2022/11/priya_client-150x150.jpg" alt="Priya Chatterjee" onerror="this.style.display='none'">
+          <div><strong>Priya Chatterjee</strong><span>HR Professional</span></div>
+        </div>
+      </div>
+
+    </div><!-- /reviews-grid -->
+
+    <!-- Google Reviews CTA -->
+    <div class="google-reviews-cta">
+      <i class="fa-brands fa-google"></i>
+      <div>
+        <h3>Rated 5 Stars on Google</h3>
+        <p>Verified reviews from real clients across the world.</p>
+      </div>
+      <a href="https://maps.google.com/?cid=8371967175859341598" target="_blank" rel="noopener" class="btn-outline btn-sm">See Google Reviews</a>
+    </div>
+
+  </div>
+</div><!-- /page-reviews -->
+
+
+<!-- ============================================================ -->
+<!--  PAGE: GLOBAL PRESENCE                                        -->
+<!-- ============================================================ -->
+<div class="page" id="page-global">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Global Presence</span>
+      <h2>Haachiko Fitness Is Everywhere</h2>
+      <p>We train clients all over the globe. Your location is never a barrier to transformation.</p>
+    </div>
+
+    <div class="global-total">
+      <span class="gt-num">562+</span>
+      <span class="gt-label">Clients trained across 20+ countries</span>
+    </div>
+
+    <div class="global-grid">
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/11/india.jpg" alt="India" onerror="this.style.display='none'">
+        <h4>India</h4><span>209 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/11/usa.jpg" alt="USA" onerror="this.style.display='none'">
+        <h4>USA</h4><span>142 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2023/02/UAE.jpg" alt="UAE" onerror="this.style.display='none'">
+        <h4>UAE</h4><span>78 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2023/02/UK.jpg" alt="UK" onerror="this.style.display='none'">
+        <h4>UK</h4><span>53 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/11/canada.jpg" alt="Canada" onerror="this.style.display='none'">
+        <h4>Canada</h4><span>41 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/12/Australia.jpg" alt="Australia" onerror="this.style.display='none'">
+        <h4>Australia</h4><span>27 Clients</span>
+      </div>
+      <div class="country-card">
+        <img src="https://haachikofitness.com/wp-content/uploads/2022/12/flag.jpg" alt="Worldwide" onerror="this.style.display='none'">
+        <h4>Other Countries</h4><span>12+ Clients</span>
       </div>
     </div>
-    <div class="reviews-controls">
-      <button id="reviewPrev">‹</button>
-      <button id="reviewNext">›</button>
+
+    <div class="global-cta">
+      <h3>No matter where you are — we can train you.</h3>
+      <p>All you need is a phone, a yoga mat, and the will to change. We take care of the rest.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Start From Anywhere</button>
     </div>
   </div>
-</section>
+</div><!-- /page-global -->
 
-<!-- MONTHLY CHALLENGE -->
-<section class="challenge" id="challenge">
-  <div class="section-header fade-in">
-    <span class="section-tag">Free Challenge</span>
-    <h2>Our 30-Day Monthly Challenge</h2>
-    <p>No excuses. No equipment. Just 30 days of bodyweight work.</p>
-  </div>
-  <div class="challenge-grid fade-in">
-    <div class="challenge-day"><div class="day-num">1</div><div class="day-text">20 high knees + 20 climbers — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">2</div><div class="day-text">20 lunges + 20 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">3</div><div class="day-text">2 minutes high knees non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">4</div><div class="day-text">30 shoulder taps — 7 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">5</div><div class="day-text">40 lunges + 40 high knees — 3 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">6</div><div class="day-text">2 minutes climbers non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">7</div><div class="day-text">30 high knees + 30 climbers — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">8</div><div class="day-text">30 lunges + 30 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">9</div><div class="day-text">80 lunges throughout the day</div></div>
-    <div class="challenge-day"><div class="day-num">10</div><div class="day-text">30 climbers — 7 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">11</div><div class="day-text">40 high knees + 40 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">12</div><div class="day-text">2 minutes lunges non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">13</div><div class="day-text">40 high knees + 40 climbers — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">14</div><div class="day-text">40 lunges + 40 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">15</div><div class="day-text">3 minutes high knees non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">16</div><div class="day-text">80 shoulder taps throughout the day</div></div>
-    <div class="challenge-day"><div class="day-num">17</div><div class="day-text">30 climbers — 7 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">18</div><div class="day-text">50 lunges + 50 shoulder taps — 3 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">19</div><div class="day-text">3 minutes climbers non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">20</div><div class="day-text">100 lunges throughout the day</div></div>
-    <div class="challenge-day"><div class="day-num">21</div><div class="day-text">30 high knees — 7 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">22</div><div class="day-text">40 climbers + 40 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">23</div><div class="day-text">40 lunges + 40 high knees — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">24</div><div class="day-text">100 shoulder taps throughout the day</div></div>
-    <div class="challenge-day"><div class="day-num">25</div><div class="day-text">4 minutes high knees non-stop</div></div>
-    <div class="challenge-day"><div class="day-num">26</div><div class="day-text">60 climbers + 60 shoulder taps — 3 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">27</div><div class="day-text">30 lunges — 7 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">28</div><div class="day-text">100 high knees throughout the day</div></div>
-    <div class="challenge-day"><div class="day-num">29</div><div class="day-text">50 lunges + 50 shoulder taps — 5 sets | 30 sec rest</div></div>
-    <div class="challenge-day"><div class="day-num">30</div><div class="day-text">50 high knees + 50 climbers — 5 sets | 30 sec rest 🎉</div></div>
-  </div>
-</section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="section-header fade-in">
-    <span class="section-tag">Get In Touch</span>
-    <h2>Ready To Start Your Journey?</h2>
-    <p>If you don't ask questions, you'll never find the answers.</p>
-  </div>
-  <div class="contact-grid fade-in">
-    <div class="contact-info">
-      <div class="contact-item">
-        <div class="contact-icon">📞</div>
-        <div><h4>Phone</h4><p>+91 89283 83449</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">✉️</div>
-        <div><h4>Email</h4><p>mailus@haachikofitness.com</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">📍</div>
-        <div><h4>Location</h4><p>Parel, Mumbai, Maharashtra 400012<br>(Online worldwide via Zoom)</p></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-icon">📸</div>
-        <div><h4>Instagram</h4><p>@haachikofitnessllp<br>500+ clients worldwide 🌍</p></div>
-      </div>
+<!-- ============================================================ -->
+<!--  PAGE: CONTACT                                                -->
+<!-- ============================================================ -->
+<div class="page" id="page-contact">
+  <div class="page-inner">
+    <div class="section-header">
+      <span class="section-tag">Get In Touch</span>
+      <h2>Ready To Start Your Journey?</h2>
+      <p>If you don't ask questions, you'll never find the answers. We respond within 24 hours.</p>
     </div>
-    <form class="contact-form" id="contactForm">
-      <input type="text" placeholder="Your Name" required id="contact-name">
-      <input type="email" placeholder="Your Email" required id="contact-email">
-      <input type="tel" placeholder="Phone Number" id="contact-phone">
-      <textarea placeholder="Tell us about your fitness goals..." required id="contact-message"></textarea>
-      <button type="submit" class="btn-primary" style="justify-content:center">Send Message →</button>
-    </form>
-  </div>
-</section>
 
-<!-- FOOTER -->
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Phone</h4><p>+91 89283 83449</p><small>Mon – Sat: 6:00 AM – 10:00 PM IST</small></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-envelope"></i></div><div><h4>Email</h4><p>mailus@haachikofitness.com</p></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div><h4>Location</h4><p>Rukmini Niwas, 15/1, Gokhale Society Ln,<br>Parel, Mumbai, Maharashtra 400012</p><small>Online coaching available worldwide</small></div></div>
+
+        <div class="contact-socials">
+          <a href="https://www.instagram.com/haachikofitnessllp/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/haachikofitness" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://youtube.com/@haachikofitnessllp" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://twitter.com/haachikofitness" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+
+        <button class="btn-primary" onclick="showPage('schedule')" style="margin-top:8px">
+          <i class="fa-solid fa-calendar-plus"></i> Book a Session
+        </button>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required id="contact-name">
+          <input type="email" placeholder="Your Email" required id="contact-email">
+        </div>
+        <input type="tel" placeholder="Phone Number" id="contact-phone">
+        <select id="contact-program">
+          <option value="">Select a Program (optional)</option>
+          <option>Weight Loss</option>
+          <option>Weight Training</option>
+          <option>Weight Gain</option>
+          <option>Muscle Toning</option>
+          <option>Functional Training</option>
+          <option>Yoga</option>
+          <option>Zumba</option>
+          <option>Physiotherapy</option>
+          <option>Clear The Mind</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Tell us about your fitness goals..." required id="contact-message"></textarea>
+        <button type="submit" class="btn-primary">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+</main><!-- /pages-container -->
+
+<!-- ===== BOTTOM MOBILE NAV ===== -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bn-item active" onclick="showPage('home')" data-page="home">
+    <i class="fa-solid fa-house"></i><span>Home</span>
+  </button>
+  <button class="bn-item" onclick="showPage('about')" data-page="about">
+    <i class="fa-solid fa-circle-info"></i><span>About</span>
+  </button>
+  <button class="bn-item" onclick="showPage('programs')" data-page="programs">
+    <i class="fa-solid fa-dumbbell"></i><span>Programs</span>
+  </button>
+  <button class="bn-item" onclick="showPage('reviews')" data-page="reviews">
+    <i class="fa-solid fa-star"></i><span>Reviews</span>
+  </button>
+  <button class="bn-item" onclick="showPage('contact')" data-page="contact">
+    <i class="fa-solid fa-phone"></i><span>Contact</span>
+  </button>
+</nav>
+
+<!-- ===== FOOTER ===== -->
 <footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="nav-logo" style="margin-bottom:8px">HAACHIKO FITNESS</div>
-      <p>Haachiko Fitness strives to help you get to your best shape and fall in love with training. Online coaching worldwide 🌍 | Offline in Mumbai 📍</p>
+  <div class="footer-inner">
+    <img src="https://haachikofitness.com/wp-content/uploads/2025/05/Haachiko-Rebranding-final-logo-06-scaled-e1747667484134.png" alt="Haachiko Fitness" class="footer-logo" onerror="this.style.display='none'">
+    <p>Haachiko Fitness LLP &mdash; Online coaching worldwide. Offline in Mumbai only.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/haachikofitnessllp/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.facebook.com/haachikofitness" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://youtube.com/@haachikofitnessllp" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
     </div>
-    <div class="footer-col">
-      <h4>Programs</h4>
-      <a href="#programs">Weight Loss</a>
-      <a href="#programs">Weight Training</a>
-      <a href="#programs">Weight Lifting</a>
-      <a href="#programs">Cardio Fitness</a>
-      <a href="#programs">Form Correction</a>
+    <div class="footer-links">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('programs')">Programs</button>
+      <button onclick="showPage('contact')">Contact</button>
+      <button onclick="openAdmin()">Staff Login</button>
     </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <a href="#about">About Us</a>
-      <a href="#team">Our Team</a>
-      <a href="#reviews">Testimonials</a>
-      <a href="#challenge">Monthly Challenge</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <a href="#pricing">Make Payment</a>
-      <a href="#schedule">Book Session</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms &amp; Conditions</a>
-      <a href="#">Disclaimer</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Haachiko Fitness LLP. All rights reserved.</span>
-    <span>Built with 💪</span>
+    <p class="footer-copy">&copy; 2026 Haachiko Fitness LLP. All rights reserved.</p>
   </div>
 </footer>
+
+<!-- ===== VIDEO ROOM MODAL ===== -->
+<div class="modal-overlay" id="videoRoomModal">
+  <div class="modal video-modal">
+    <div class="vm-header">
+      <div class="vm-live"><span></span> Live</div>
+      <h3>Haachiko Fitness — Live Session</h3>
+      <button onclick="closeVideoRoom()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="vm-body">
+      <div class="vm-grid">
+        <div class="vm-box">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <div class="vm-label" id="localLabel">You</div>
+        </div>
+        <div class="vm-box">
+          <div class="vm-placeholder"><div class="vmp-icon"><i class="fa-solid fa-user"></i></div><p>Waiting for trainer...</p></div>
+          <div class="vm-label">Trainer</div>
+        </div>
+      </div>
+      <div class="vm-controls">
+        <button class="vc-btn" id="toggleMic" onclick="toggleMic()"><i class="fa-solid fa-microphone"></i></button>
+        <button class="vc-btn" id="toggleCam" onclick="toggleCam()"><i class="fa-solid fa-video"></i></button>
+        <button class="vc-btn vc-end" onclick="closeVideoRoom()"><i class="fa-solid fa-phone-slash"></i></button>
+      </div>
+      <p class="vm-hint">Allow camera and microphone access in your browser when prompted</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal login-modal">
+    <div class="lm-header">
+      <h3>Sign In to Haachiko Fitness</h3>
+      <button onclick="closeLoginModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="login-tabs">
+      <button class="lt-btn active" onclick="switchLoginTab('client')">Client</button>
+      <button class="lt-btn" onclick="switchLoginTab('trainer')">Trainer</button>
+      <button class="lt-btn" onclick="switchLoginTab('supervisor')">Staff Access</button>
+    </div>
+
+    <!-- Client tab -->
+    <div class="login-tab active" id="tab-client">
+      <p class="lt-desc">Enter your name and email to access your session booking.</p>
+      <input type="text" id="cl-name" placeholder="Your Name" class="lm-input">
+      <input type="email" id="cl-email" placeholder="Your Email" class="lm-input">
+      <button class="btn-primary" onclick="loginAsClient()" style="width:100%;justify-content:center;margin-top:8px">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In as Client
+      </button>
+    </div>
+
+    <!-- Trainer tab -->
+    <div class="login-tab" id="tab-trainer">
+      <p class="lt-desc">Select your trainer profile and enter the trainer password.</p>
+      <select id="tr-name" class="lm-input">
+        <option value="">Select Your Name</option>
+        <option value="Adib Shaikh">Adib Shaikh</option>
+        <option value="Manish Parab">Manish Parab</option>
+        <option value="Sanchit Bhargava">Sanchit Bhargava</option>
+        <option value="Vimal Kar">Vimal Kar</option>
+        <option value="Dev Pandey">Dev Pandey</option>
+        <option value="Mayank Sharma">Mayank Sharma</option>
+        <option value="Jasleen Kaur">Jasleen Kaur</option>
+        <option value="Bhavika Rathod">Bhavika Rathod</option>
+        <option value="Rupesh Nehra">Rupesh Nehra</option>
+        <option value="Sameer Sayyed">Sameer Sayyed</option>
+        <option value="Dr. Preeti Talesara">Dr. Preeti Talesara</option>
+        <option value="Dr. Digisha Zankat">Dr. Digisha Zankat</option>
+      </select>
+      <input type="password" id="tr-pass" placeholder="Trainer Password" class="lm-input">
+      <button class="btn-primary" onclick="loginAsTrainer()" style="width:100%;justify-content:center;margin-top:8px">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In as Trainer
+      </button>
+    </div>
+
+    <!-- Supervisor tab -->
+    <div class="login-tab" id="tab-supervisor">
+      <p class="lt-desc">Full access — view all sessions, join any training, manage bookings.</p>
+      <input type="password" id="sup-pass" placeholder="Supervisor Password" class="lm-input">
+      <button class="btn-primary" onclick="loginAsSupervisor()" style="width:100%;justify-content:center;margin-top:8px">
+        <i class="fa-solid fa-shield-halved"></i> Enter Supervisor Access
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRAM DETAIL MODAL ===== -->
+<div class="modal-overlay" id="programModal">
+  <div class="modal program-modal">
+    <div class="pm-header">
+      <div class="pm-icon-wrap" id="pmIcon"></div>
+      <h3 id="pmTitle"></h3>
+      <button onclick="closeProgram()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="pm-body">
+      <div class="pm-section"><h4>About This Program</h4><p id="pmAbout"></p></div>
+      <div class="pm-section"><h4>Who Is It For?</h4><p id="pmFor"></p></div>
+      <div class="pm-grid">
+        <div class="pm-detail"><i class="fa-solid fa-clock"></i><div><strong>Duration</strong><span id="pmDuration"></span></div></div>
+        <div class="pm-detail"><i class="fa-solid fa-toolbox"></i><div><strong>Equipment</strong><span id="pmEquipment"></span></div></div>
+      </div>
+      <button class="btn-primary" onclick="closeProgram();showPage('contact')" style="width:100%;justify-content:center;margin-top:24px">
+        <i class="fa-solid fa-paper-plane"></i> Enquire About This Program
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN MODAL ===== -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal admin-modal">
+    <div class="am-header">
+      <h3><i class="fa-solid fa-shield-halved"></i> Session Management</h3>
+      <button onclick="closeAdmin()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="am-body">
+      <div class="admin-stats">
+        <div class="as-card"><h4 id="adminTotal">0</h4><p>Total</p></div>
+        <div class="as-card"><h4 id="adminConf">0</h4><p>Confirmed</p></div>
+        <div class="as-card"><h4 id="adminPend">0</h4><p>Pending</p></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table">
+          <thead><tr><th>Client</th><th>Trainer</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHATBOT ===== -->
+<div class="chatbot-toggle" onclick="toggleChatbot()"><i class="fa-solid fa-comment-dots"></i></div>
+<div class="chatbot-panel" id="chatbotPanel">
+  <div class="cb-header">
+    <div class="cb-avatar"><i class="fa-solid fa-dumbbell"></i></div>
+    <div><span class="cb-name">HF Support</span><div class="cb-status"><span></span> Online</div></div>
+    <button onclick="toggleChatbot()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cb-messages" id="chatMessages">
+    <div class="chat-msg bot">Welcome to Haachiko Fitness. How can we help you today?</div>
+  </div>
+  <div class="cb-options" id="chatOptions">
+    <button onclick="chatAnswer('programs')">What programs do you offer?</button>
+    <button onclick="chatAnswer('pricing')">What are the pricing plans?</button>
+    <button onclick="chatAnswer('online')">How do online sessions work?</button>
+    <button onclick="chatAnswer('equipment')">What equipment do I need?</button>
+    <button onclick="chatAnswer('booking')">How do I book a session?</button>
+    <button onclick="chatAnswer('contact')">Contact information</button>
+    <button onclick="chatAnswer('trainers')">Who are the trainers?</button>
+    <button onclick="chatAnswer('global')">Do you train internationally?</button>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
